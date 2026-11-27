@@ -2,319 +2,590 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-<title>تطبيقات وصفحات الشركة - سكني</title>
-
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 400'%3E%3Crect width='350' height='400' fill='%230a0e1a' rx='30'/%3E%3Cpath d='M70 260 L118 230 L118 340 L70 340 Z' fill='%23ffffff'/%3E%3Cpath d='M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z' fill='%23ffffff'/%3E%3Cpath d='M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z' fill='%23ffffff'/%3E%3Cpath d='M274 248 L292 266 L292 340 L274 340 Z' fill='%23ffffff'/%3E%3C/svg%3E">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شاشة استقبال فندق حياة المدينة — القرآن الكريم</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 550'%3E%3Crect width='1000' height='550' fill='%230a0e1a' rx='30'/%3E%3Crect x='85' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='240' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='331' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Cpolygon points='369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30' fill='%23A19C96'/%3E%3Crect x='631' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Crect x='722' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='877' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Cpath d='M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z' fill='%23454B7E'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
 <style>
+    :root {
+        --bg-1: #03050a;
+        --bg-2: #070a14;
+        --glass: rgba(255, 255, 255, 0.05);
+        --glass-border: rgba(255, 255, 255, 0.10);
+        --text: #eef3fb;
+        --text-dim: #a8b6cc;
+        --text-faint: #7a8aa3;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
     body {
         font-family: 'IBM Plex Sans Arabic', sans-serif;
         font-weight: 500;
-        background: #0a0e1a;
+        background: var(--bg-1);
         direction: rtl;
-        color: #e2e8f0;
-        line-height: 1.4;
+        color: var(--text);
+        line-height: 1.5;
         min-height: 100vh;
-    }
-
-    /* ===== الهيدر ===== */
-    .app-header {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: #0f121f;
-        padding: 12px 16px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-        border-bottom: 1px solid rgba(212, 163, 115, 0.15);
-    }
-    .app-header::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 3px;
-        background: linear-gradient(90deg, #2ecc71, #8b5cf6, #fbbf24);
-    }
-    .app-header .brand { display: flex; align-items: center; gap: 10px; }
-    .app-header .brand svg { width: 30px; height: auto; }
-    .app-header .brand .brand-text {
-        font-size: 15px;
-        font-weight: 800;
-        color: #fbbf24;
-    }
-
-    .app-content {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 16px;
-        padding-bottom: 30px;
-    }
-
-    /* بطاقة ترحيب */
-    .welcome-card {
-        background: linear-gradient(135deg, #1e3a2f, #1a1f2e);
-        border-radius: 10px;
-        padding: 20px;
-        margin-bottom: 18px;
-        border: 1px solid rgba(74, 222, 128, 0.2);
-    }
-    .welcome-card .greet-hello {
-        font-size: 14px;
-        color: #94a3b8;
-        font-weight: 600;
-        margin-bottom: 4px;
-    }
-    .welcome-card .greet-name {
-        font-size: 20px;
-        font-weight: 800;
-        color: #e2e8f0;
-        word-break: break-word;
-    }
-    .welcome-card .greet-sub {
-        font-size: 13px;
-        color: #94a3b8;
-        font-weight: 600;
-        margin-top: 6px;
-    }
-
-    /* ===== شبكة البطاقات ===== */
-    .cards-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 12px;
-    }
-
-    .app-card {
         position: relative;
-        background: linear-gradient(145deg, #1a1f2e, #0f121f);
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-        padding: 20px 14px 16px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 10px;
-        cursor: pointer;
-        text-decoration: none;
-        color: inherit;
-        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
         overflow: hidden;
     }
-    .app-card::before {
-        content: '';
-        position: absolute;
-        top: 0; right: 0;
-        width: 100%; height: 3px;
-        background: linear-gradient(90deg, #2ecc71, #8b5cf6, #fbbf24);
-        opacity: 0;
-        transition: opacity 0.18s ease;
-    }
-    .app-card:hover {
-        transform: translateY(-3px);
-        border-color: rgba(251, 191, 36, 0.45);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-    .app-card:hover::before { opacity: 1; }
+    body.cursor-hidden { cursor: none; }
+    body.cursor-hidden * { cursor: none !important; }
 
-    .app-card .card-icon {
-        width: 54px;
-        height: 54px;
-        border-radius: 12px;
-        display: flex;
+    .bg-aurora {
+        position: fixed; inset: 0; z-index: -2; overflow: hidden;
+        background:
+            radial-gradient(circle at 18% 8%, #0a1322 0%, transparent 42%),
+            radial-gradient(circle at 82% 92%, #130c24 0%, transparent 42%),
+            radial-gradient(circle at 50% 50%, #060a14 0%, transparent 70%),
+            linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    }
+    .bg-aurora::before, .bg-aurora::after {
+        content: ''; position: absolute; width: 58vmax; height: 58vmax;
+        border-radius: 50%; filter: blur(140px); opacity: 0.12;
+        animation: floatBlob 22s ease-in-out infinite alternate;
+    }
+    .bg-aurora::before { background: radial-gradient(circle, #1a4275, transparent 60%); top: -20vmax; right: -15vmax; }
+    .bg-aurora::after { background: radial-gradient(circle, #3d2566, transparent 60%); bottom: -25vmax; left: -15vmax; animation-delay: -8s; opacity: 0.10; }
+    @keyframes floatBlob {
+        0%   { transform: translate(0,0) scale(1); }
+        50%  { transform: translate(-4vmax,3vmax) scale(1.06); }
+        100% { transform: translate(3vmax,-2vmax) scale(0.96); }
+    }
+
+    .kiosk {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        height: 100vh;
+        gap: 12px;
+        padding: 14px 18px;
+    }
+
+    .top-bar {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
         align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        background: rgba(251, 191, 36, 0.1);
-        color: #fbbf24;
-        border: 1px solid rgba(251, 191, 36, 0.25);
-        flex-shrink: 0;
+        gap: 16px;
+        background: rgba(4,7,14,0.6);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 8px 18px;
+        box-shadow: 0 2px 14px rgba(0,0,0,0.5);
+        position: relative; overflow: hidden;
     }
-    .app-card .card-icon img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 10px;
+    .top-bar::after {
+        content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(56,189,248,0.35), rgba(167,139,250,0.35), transparent);
     }
-    .app-card .card-title {
-        font-size: 13.5px;
-        font-weight: 800;
-        color: #e2e8f0;
-        line-height: 1.45;
-        word-break: break-word;
+    .brand { display: flex; align-items: center; }
+    .brand .logo-wrap {
+        width: 120px; height: 66px;
+        display: flex; align-items: center; justify-content: center;
+        background: transparent; border: none; box-shadow: none; padding: 0;
     }
-    .app-card .card-desc {
-        font-size: 11px;
-        font-weight: 600;
-        color: #64748b;
-        line-height: 1.5;
-    }
-
-    .empty-msg {
+    .brand .logo-wrap svg { width: 100%; height: 100%; display: block; }
+    .brand-text {
         text-align: center;
-        padding: 30px;
-        color: #64748b;
+        font-size: 32px;
         font-weight: 700;
-        font-size: 13px;
-        background: #0f121f;
-        border-radius: 8px;
-        grid-column: 1 / -1;
+        letter-spacing: -0.3px;
+        background: linear-gradient(90deg, #7dd3fc, #c4b5fd);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.2;
+        white-space: nowrap;
     }
-
-    .foot-note {
+    .clock {
         text-align: center;
-        font-size: 11px;
-        color: #64748b;
-        padding: 16px;
-        font-weight: 600;
+        display: flex; flex-direction: column; align-items: center;
+        min-width: 140px;
+    }
+    .clock .time {
+        font-size: 34px; font-weight: 800; letter-spacing: 0.5px;
+        background: linear-gradient(90deg, #7dd3fc, #c4b5fd, #6ee7b7);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+    }
+    .clock .date {
+        font-size: 13px; color: var(--text-dim); font-weight: 600; margin-top: 4px;
+        white-space: nowrap;
     }
 
-    @media (max-width: 640px) {
-        .app-content { padding: 12px; }
-        .welcome-card { padding: 16px; }
-        .welcome-card .greet-name { font-size: 17px; }
-        .cards-grid {
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 10px;
-        }
-        .app-card { padding: 16px 10px 14px; }
-        .app-card .card-icon { width: 46px; height: 46px; font-size: 20px; }
-        .app-card .card-title { font-size: 12.5px; }
+    .main {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 12px;
+        min-height: 0;
+    }
+
+    .stream-card {
+        position: relative;
+        background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+        backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 12px 34px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+        display: flex; flex-direction: column;
+    }
+    .stream-card::after {
+        content: ''; position: absolute; top: 0; right: 50%; transform: translateX(50%);
+        width: 60%; height: 2px;
+        background: linear-gradient(90deg, transparent, #38bdf8, #a78bfa, transparent);
+        border-radius: 2px;
+    }
+    .stream-head {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 8px 14px;
+        border-bottom: 1px solid var(--glass-border);
+        background: rgba(255,255,255,0.02);
+    }
+    .stream-head .live-badge {
+        display: flex; align-items: center; gap: 6px;
+        font-size: 13px; font-weight: 800; color: #fca5a5;
+    }
+    .live-dot {
+        width: 9px; height: 9px; border-radius: 50%; background: #ef4444;
+        box-shadow: 0 0 0 0 rgba(239,68,68,0.6);
+        animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
+        70% { box-shadow: 0 0 0 12px rgba(239,68,68,0); }
+        100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+    }
+    .stream-head .stream-title {
+        font-size: 14px; font-weight: 800;
+        background: linear-gradient(90deg, #7dd3fc, #c4b5fd);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .stream-frame {
+        flex: 1; position: relative; background: #000;
+        min-height: 0;
+    }
+    .stream-frame iframe {
+        position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+
+    .side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+    .prayer-card {
+        background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+        backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 12px 14px;
+        box-shadow: 0 12px 34px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+        position: relative; overflow: hidden;
+    }
+    .prayer-card::after {
+        content: ''; position: absolute; top: 0; right: 50%; transform: translateX(50%);
+        width: 60%; height: 2px;
+        background: linear-gradient(90deg, transparent, #34d399, #7dd3fc, transparent);
+        border-radius: 2px;
+    }
+    .next-prayer {
+        text-align: center; margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--glass-border);
+    }
+    .next-prayer .label { font-size: 12px; color: var(--text-dim); font-weight: 700; margin-bottom: 2px; }
+    .next-prayer .name {
+        font-size: 26px; font-weight: 800;
+        background: linear-gradient(90deg, #6ee7b7, #7dd3fc);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.15;
+    }
+    .next-prayer .countdown {
+        font-size: 14px; color: var(--text); font-weight: 700; margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .prayer-list { display: flex; flex-direction: column; gap: 0; }
+    .prayer-row {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 5px 6px;
+        background: transparent; border: none;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        transition: color 0.3s ease;
+    }
+    .prayer-row:last-child { border-bottom: none; }
+    .prayer-row .p-name {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 14px; font-weight: 700; color: var(--text-dim);
+    }
+    .prayer-row .p-name i { color: #7dd3fc; font-size: 13px; width: 16px; text-align: center; }
+    .prayer-row .p-time {
+        font-size: 15px; font-weight: 800;
+        font-variant-numeric: tabular-nums; color: var(--text);
+    }
+    .prayer-row.active .p-name,
+    .prayer-row.active .p-time { color: #6ee7b7; }
+    .prayer-row.active .p-name i { color: #6ee7b7; }
+
+    .welcome-card {
+        flex: 1;
+        background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+        backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 14px 12px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center;
+        box-shadow: 0 12px 34px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+        position: relative; overflow: hidden;
+        min-height: 0;
+    }
+    .welcome-card::before {
+        content: ''; position: absolute; inset: 0;
+        background:
+            radial-gradient(circle at 50% 0%, rgba(56,189,248,0.12), transparent 60%),
+            radial-gradient(circle at 90% 100%, rgba(167,139,250,0.08), transparent 55%);
+        pointer-events: none;
+    }
+    .welcome-card::after {
+        content: ''; position: absolute; top: 0; right: 50%; transform: translateX(50%);
+        width: 60%; height: 2px;
+        background: linear-gradient(90deg, transparent, #38bdf8, #a78bfa, transparent);
+        border-radius: 2px;
+    }
+    .welcome-card .greet-title {
+        position: relative;
+        font-size: 22px; font-weight: 800; letter-spacing: -0.4px;
+        background: linear-gradient(90deg, #7dd3fc, #c4b5fd 55%, #6ee7b7);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.3;
+        transition: opacity 0.5s ease;
+    }
+    .welcome-card .greet-sub {
+        position: relative;
+        font-size: 14px; color: var(--text-dim); font-weight: 600;
+        margin-top: 6px; line-height: 1.5;
+        transition: opacity 0.5s ease;
+    }
+    .welcome-card .greet-fade { opacity: 0; }
+
+    @media (max-width: 1100px) {
+        .main { grid-template-columns: 1fr 300px; }
+        .clock .time { font-size: 28px; }
+        .brand-text { font-size: 26px; }
+        .brand .logo-wrap { width: 100px; height: 56px; }
+    }
+    @media (max-width: 860px) {
+        .kiosk { padding: 10px; gap: 10px; }
+        .main { grid-template-columns: 1fr; grid-template-rows: 1fr auto; overflow-y: auto; }
+        .brand-text { font-size: 20px; }
+        .brand .logo-wrap { width: 80px; height: 46px; }
+        .clock .time { font-size: 24px; }
+        .welcome-card .greet-title { font-size: 18px; }
+        .next-prayer .name { font-size: 22px; }
     }
 </style>
 </head>
 <body>
 
-<!-- ===== الهيدر ===== -->
-<div class="app-header">
-    <div class="brand">
-        <svg viewBox="60 60 250 300" xmlns="http://www.w3.org/2000/svg">
-            <path d="M70 260 L118 230 L118 340 L70 340 Z" fill="#fbbf24" />
-            <path d="M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z" fill="#fbbf24" />
-            <path d="M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z" fill="#fbbf24" />
-            <path d="M274 248 L292 266 L292 340 L274 340 Z" fill="#fbbf24" />
-        </svg>
-        <div class="brand-text">تطبيقات وصفحات الشركة</div>
-    </div>
-</div>
+<div class="bg-aurora"></div>
 
-<!-- ===== المحتوى ===== -->
-<div class="app-content">
-    <!-- بطاقة الترحيب -->
-    <div class="welcome-card">
-        <div class="greet-hello">🏢 شركة سكني للمقاولات</div>
-        <div class="greet-name">بوابة التطبيقات الموحدة</div>
-        <div class="greet-sub">اختر التطبيق أو الصفحة التي تريد الدخول إليها</div>
-    </div>
+<div class="kiosk">
 
-    <!-- شبكة البطاقات -->
-    <div class="cards-grid" id="cardsGrid"></div>
+    <header class="top-bar">
+        <div class="brand">
+            <div class="logo-wrap">
+                <svg viewBox="0 0 1000 550" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <style>
+                            .dark-blue { fill: #454B7E; }
+                            .grey { fill: #A19C96; }
+                        </style>
+                    </defs>
+                    <rect x="85" y="30" width="38" height="490" class="dark-blue" />
+                    <rect x="240" y="30" width="38" height="490" class="dark-blue" />
+                    <rect x="331" y="30" width="38" height="490" class="grey" />
+                    <polygon points="369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30" class="grey" />
+                    <rect x="631" y="30" width="38" height="490" class="grey" />
+                    <rect x="722" y="30" width="38" height="490" class="dark-blue" />
+                    <rect x="877" y="30" width="38" height="490" class="dark-blue" />
+                    <path d="M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z" class="dark-blue" />
+                </svg>
+            </div>
+        </div>
 
-    <div class="foot-note">© شركة سكني للمقاولات — بوابة التطبيقات الموحدة</div>
+        <div class="brand-text">فندق حياة المدينة</div>
+
+        <div class="clock">
+            <div class="time" id="clockTime">--:--</div>
+            <div class="date" id="clockDate">—</div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="stream-card">
+            <div class="stream-head">
+                <div class="live-badge"><span class="live-dot"></span> بث مباشر</div>
+                <div class="stream-title">قناة القرآن الكريم — السعودية</div>
+            </div>
+            <div class="stream-frame">
+                <iframe id="liveFrame"
+                    src="about:blank"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <aside class="side">
+            <div class="prayer-card">
+                <div class="next-prayer">
+                    <div class="label">الصلاة القادمة</div>
+                    <div class="name" id="nextPrayerName">—</div>
+                    <div class="countdown" id="nextPrayerCountdown">—</div>
+                </div>
+                <div class="prayer-list" id="prayerList">
+                    <div class="prayer-row"><div class="p-name"><i class="fas fa-moon"></i> الفجر</div><div class="p-time" id="p-Fajr">—</div></div>
+                    <div class="prayer-row"><div class="p-name"><i class="fas fa-sun"></i> الشروق</div><div class="p-time" id="p-Sunrise">—</div></div>
+                    <div class="prayer-row"><div class="p-name"><i class="fas fa-cloud-sun"></i> الظهر</div><div class="p-time" id="p-Dhuhr">—</div></div>
+                    <div class="prayer-row"><div class="p-name"><i class="fas fa-cloud-sun"></i> العصر</div><div class="p-time" id="p-Asr">—</div></div>
+                    <div class="prayer-row"><div class="p-name"><i class="fas fa-sun"></i> المغرب</div><div class="p-time" id="p-Maghrib">—</div></div>
+                    <div class="prayer-row"><div class="p-name"><i class="fas fa-moon"></i> العشاء</div><div class="p-time" id="p-Isha">—</div></div>
+                </div>
+            </div>
+
+            <div class="welcome-card">
+                <div class="greet-title" id="greetTitle">أهلًا وسهلًا بكم</div>
+                <div class="greet-sub" id="greetSub">نتمنى لكم إقامة طيبة</div>
+            </div>
+        </aside>
+    </main>
+
 </div>
 
 <script>
 /* ================================================================
-   قائمة التطبيقات والصفحات
-   ----------------------------------------------------------------
-   لكل عنصر:
-     - title : اسم الصفحة (إلزامي)
-     - desc  : وصف مختصر (اختياري)
-     - icon  : أيقونة Font Awesome (اختياري) - مثال: 'fa-building'
-     - image : رابط صورة (اختياري) — إن وُجدت تغلب على الأيقونة
-     - url   : رابط الصفحة المراد فتحها عند النقر (إلزامي)
+   1) الإعدادات
    ================================================================ */
-const APPS = [
-    {
-        title: 'الصيانة الوقائية للعمائر',
-        desc: 'متابعة زيارات الصيانة والملاحظات',
-        icon: 'fa-screwdriver-wrench',
-        url: 'maintenance.html'
-    },
-    {
-        title: 'حصر المستودعات',
-        desc: 'إدارة وحصر المخزون',
-        icon: 'fa-warehouse',
-        url: 'inventory.html'
-    },
-    {
-        title: 'طلبات الصيانة',
-        desc: 'استقبال ومتابعة الطلبات',
-        icon: 'fa-clipboard-list',
-        url: 'requests.html'
-    },
-    {
-        title: 'تقارير المشاريع',
-        desc: 'متابعة سير المشاريع',
-        icon: 'fa-chart-line',
-        url: 'projects.html'
-    },
-    {
-        title: 'الموارد البشرية',
-        desc: 'بيانات الموظفين',
-        icon: 'fa-users',
-        url: 'hr.html'
-    },
-    {
-        title: 'الحسابات والمصروفات',
-        desc: 'المالية والمصروفات',
-        icon: 'fa-coins',
-        url: 'finance.html'
+const CONFIG = {
+    // معرف قناة القرآن الكريم — السعودية
+    channelId: 'UCx5Ih6L8VqXe6J7rXvIYJ9A',
+
+    city: 'Riyadh',
+    country: 'SA',
+    method: 4,
+    welcomeMessages: [
+        { title: 'أهلًا وسهلًا بكم', sub: 'نتمنى لكم إقامة طيبة في فندق حياة المدينة' },
+        { title: 'مرحبًا بضيوفنا الكرام', sub: 'سعداء بوجودكم معنا' },
+        { title: 'إقامة سعيدة', sub: 'نحن في خدمتكم على مدار الساعة' },
+        { title: 'أهلًا بكم في بيتكم الثاني', sub: 'فريق الاستقبال تحت أمركم' }
+    ],
+    welcomeInterval: 10000
+};
+
+/* ================================================================
+   2) إخفاء المؤشر بعد 10 ثوانٍ من عدم الحركة
+   ================================================================ */
+(function setupCursorHiding() {
+    const HIDE_AFTER = 10000;
+    let hideTimer = null;
+    function showCursor() { document.body.classList.remove('cursor-hidden'); }
+    function scheduleHide() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => document.body.classList.add('cursor-hidden'), HIDE_AFTER);
     }
-];
+    function onActivity() { showCursor(); scheduleHide(); }
+    ['mousemove','mousedown','keydown','touchstart','wheel','scroll'].forEach(evt => {
+        window.addEventListener(evt, onActivity, { passive: true });
+    });
+    scheduleHide();
+})();
 
 /* ================================================================
-   رسم البطاقات
+   3) الساعة والتاريخ
    ================================================================ */
-function renderCards() {
-    const grid = document.getElementById('cardsGrid');
+function updateClock() {
+    const now = new Date();
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const period = h >= 12 ? 'م' : 'ص';
+    h = h % 12 || 12;
+    document.getElementById('clockTime').textContent = `${h}:${m} ${period}`;
 
-    if (!APPS.length) {
-        grid.innerHTML = `<div class="empty-msg">📭 لا توجد تطبيقات مضافة حتى الآن</div>`;
-        return;
+    const dateStr = now.toLocaleDateString('ar-SA', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+    document.getElementById('clockDate').textContent = dateStr;
+}
+
+/* ================================================================
+   4) أوقات الصلاة
+   ================================================================ */
+let prayerTimesToday = null;
+let nextPrayer = null;
+
+const PRAYER_NAMES = {
+    Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر',
+    Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء'
+};
+
+async function fetchPrayerTimes() {
+    try {
+        const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(CONFIG.city)}&country=${encodeURIComponent(CONFIG.country)}&method=${CONFIG.method}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.code !== 200) throw new Error('API error');
+
+        const t = data.data.timings;
+        const clean = s => s.split(' ')[0];
+
+        prayerTimesToday = {
+            Fajr: clean(t.Fajr), Sunrise: clean(t.Sunrise), Dhuhr: clean(t.Dhuhr),
+            Asr: clean(t.Asr), Maghrib: clean(t.Maghrib), Isha: clean(t.Isha)
+        };
+
+        Object.keys(prayerTimesToday).forEach(key => {
+            const el = document.getElementById('p-' + key);
+            if (el) el.textContent = to12h(prayerTimesToday[key]);
+        });
+
+        localStorage.setItem('prayerTimes', JSON.stringify({
+            date: new Date().toDateString(),
+            times: prayerTimesToday
+        }));
+
+        computeNextPrayer();
+    } catch (err) {
+        console.error('فشل جلب أوقات الصلاة:', err);
+        const saved = localStorage.getItem('prayerTimes');
+        if (saved) {
+            const obj = JSON.parse(saved);
+            if (obj.date === new Date().toDateString()) {
+                prayerTimesToday = obj.times;
+                Object.keys(prayerTimesToday).forEach(key => {
+                    const el = document.getElementById('p-' + key);
+                    if (el) el.textContent = to12h(prayerTimesToday[key]);
+                });
+                computeNextPrayer();
+            }
+        }
+    }
+}
+
+function to12h(time24) {
+    const [hh, mm] = time24.split(':').map(Number);
+    const period = hh >= 12 ? 'م' : 'ص';
+    const h12 = hh % 12 || 12;
+    return `${h12}:${String(mm).padStart(2, '0')} ${period}`;
+}
+
+function computeNextPrayer() {
+    if (!prayerTimesToday) return;
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const order = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+    let found = null;
+
+    for (const key of order) {
+        const [hh, mm] = prayerTimesToday[key].split(':').map(Number);
+        const pMin = hh * 60 + mm;
+        if (pMin > nowMin) { found = { name: key, minutes: pMin }; break; }
+    }
+    if (!found) {
+        const [hh, mm] = prayerTimesToday.Fajr.split(':').map(Number);
+        found = { name: 'Fajr', minutes: hh * 60 + mm + 24 * 60 };
     }
 
-    grid.innerHTML = APPS.map(app => {
-        const iconHtml = app.image
-            ? `<div class="card-icon"><img src="${escapeAttr(app.image)}" alt=""></div>`
-            : `<div class="card-icon"><i class="fas ${escapeAttr(app.icon || 'fa-grid-2')}"></i></div>`;
+    nextPrayer = found;
+    document.getElementById('nextPrayerName').textContent = PRAYER_NAMES[found.name] || found.name;
 
-        return `
-            <a class="app-card" href="${escapeAttr(app.url)}" target="_self">
-                ${iconHtml}
-                <div class="card-title">${escapeHtml(app.title)}</div>
-                ${app.desc ? `<div class="card-desc">${escapeHtml(app.desc)}</div>` : ''}
-            </a>
-        `;
-    }).join('');
+    document.querySelectorAll('.prayer-row').forEach(r => r.classList.remove('active'));
+    const activeRow = document.querySelector(`#p-${found.name}`)?.closest('.prayer-row');
+    if (activeRow) activeRow.classList.add('active');
+}
+
+function updateCountdown() {
+    if (!nextPrayer) return;
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+    let diff = nextPrayer.minutes - nowMin;
+    if (diff < 0) { computeNextPrayer(); return; }
+
+    const totalSec = Math.floor(diff * 60);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+
+    const parts = [];
+    if (h > 0) parts.push(`${h} ساعة`);
+    if (m > 0 || h > 0) parts.push(`${m} دقيقة`);
+    parts.push(`${s} ثانية`);
+
+    document.getElementById('nextPrayerCountdown').textContent = `بعد ${parts.join(' و ')}`;
 }
 
 /* ================================================================
-   أدوات مساعدة
+   5) رسائل الترحيب
    ================================================================ */
-function escapeHtml(str) {
-    if (!str) return '';
-    return String(str).replace(/[&<>"]/g, m =>
-        m === '&' ? '&amp;' : m === '<' ? '&lt;' : m === '>' ? '&gt;' : '&quot;'
-    );
-}
-function escapeAttr(str) {
-    return escapeHtml(str);
+let welcomeIndex = 0;
+function rotateWelcome() {
+    const titleEl = document.getElementById('greetTitle');
+    const subEl = document.getElementById('greetSub');
+    titleEl.classList.add('greet-fade');
+    subEl.classList.add('greet-fade');
+
+    setTimeout(() => {
+        welcomeIndex = (welcomeIndex + 1) % CONFIG.welcomeMessages.length;
+        const msg = CONFIG.welcomeMessages[welcomeIndex];
+        titleEl.textContent = msg.title;
+        subEl.textContent = msg.sub;
+        titleEl.classList.remove('greet-fade');
+        subEl.classList.remove('greet-fade');
+    }, 500);
 }
 
 /* ================================================================
-   الإقلاع
+   6) رابط البث المباشر — مع احتياطي تلقائي
    ================================================================ */
-window.addEventListener('DOMContentLoaded', renderCards);
+function setupStream() {
+    const iframe = document.getElementById('liveFrame');
+    if (!CONFIG.channelId) return;
+
+    // المحاولة الأولى: youtube.com
+    const primary = `https://www.youtube.com/embed/live_stream?channel=${CONFIG.channelId}&autoplay=1&mute=1&rel=0`;
+    // احتياطي: youtube-nocookie.com
+    const fallback = `https://www.youtube-nocookie.com/embed/live_stream?channel=${CONFIG.channelId}&autoplay=1&mute=1&rel=0`;
+
+    iframe.src = primary;
+
+    // إذا فشل التحميل خلال 5 ثوانٍ، جرّب الاحتياطي
+    const fallbackTimer = setTimeout(() => {
+        try {
+            iframe.src = fallback;
+        } catch (e) { /* تجاهل */ }
+    }, 5000);
+
+    iframe.onload = () => clearTimeout(fallbackTimer);
+}
+
+/* ================================================================
+   7) الإقلاع
+   ================================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    setupStream();
+
+    fetchPrayerTimes();
+    setInterval(updateCountdown, 1000);
+    setInterval(fetchPrayerTimes, 60 * 60 * 1000);
+
+    rotateWelcome();
+    setInterval(rotateWelcome, CONFIG.welcomeInterval);
+});
 </script>
 </body>
 </html>
