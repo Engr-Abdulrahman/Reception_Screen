@@ -238,6 +238,56 @@
     .prayer-row.active .p-time { color: #6ee7b7; }
     .prayer-row.active .p-name i { color: #6ee7b7; }
 
+    /* ===== قائمة مواعيد الباص (تبديل مع الصلوات) ===== */
+    .bus-panel { display: none; flex-direction: column; gap: 0; }
+    .bus-panel.visible { display: flex; }
+    .prayer-list.hidden { display: none; }
+    .next-prayer.hidden { display: none; }
+
+    .bus-head {
+        text-align: center; margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--glass-border);
+    }
+    .bus-head .label { font-size: 12px; color: var(--text-dim); font-weight: 700; margin-bottom: 2px; }
+    .bus-head .title {
+        font-size: 26px; font-weight: 800;
+        background: linear-gradient(90deg, #fbbf24, #f59e0b);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.15;
+    }
+
+    .bus-row {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 6px 6px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .bus-row:last-child { border-bottom: none; }
+    .bus-row .b-name {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; font-weight: 700; color: var(--text-dim);
+    }
+    .bus-row .b-name i { color: #fbbf24; font-size: 13px; width: 16px; text-align: center; }
+    .bus-row .b-type {
+        font-size: 11px; font-weight: 700;
+        color: var(--text-faint);
+        background: rgba(255,255,255,0.06);
+        border-radius: 6px;
+        padding: 1px 6px;
+    }
+    .bus-row .b-times {
+        display: flex; flex-direction: column; align-items: flex-end;
+        gap: 2px;
+        font-size: 14px; font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+        line-height: 1.35;
+    }
+    .bus-row .b-times .b-go { color: #7dd3fc; }
+    .bus-row .b-times .b-return { color: #6ee7b7; }
+    .bus-row .b-times .b-label { font-size: 11px; font-weight: 700; color: var(--text-faint); }
+
     .welcome-card {
         flex: 1;
         background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
@@ -295,6 +345,7 @@
         .clock .time { font-size: 24px; }
         .welcome-card .greet-title { font-size: 18px; }
         .next-prayer .name { font-size: 22px; }
+        .bus-head .title { font-size: 22px; }
     }
 </style>
 </head>
@@ -356,19 +407,58 @@
 
         <aside class="side">
             <div class="prayer-card">
-                <div class="next-prayer">
-                    <div class="label">الصلاة القادمة</div>
-                    <div class="name" id="nextPrayerName">—</div>
-                    <div class="countdown" id="nextPrayerCountdown">—</div>
+
+                <!-- ===== عرض الصلوات ===== -->
+                <div id="prayerView">
+                    <div class="next-prayer" id="nextPrayerBox">
+                        <div class="label">الصلاة القادمة</div>
+                        <div class="name" id="nextPrayerName">—</div>
+                        <div class="countdown" id="nextPrayerCountdown">—</div>
+                    </div>
+                    <div class="prayer-list" id="prayerList">
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-moon"></i> الفجر</div><div class="p-time" id="p-Fajr">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-sun"></i> الشروق</div><div class="p-time" id="p-Sunrise">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-cloud-sun"></i> الظهر</div><div class="p-time" id="p-Dhuhr">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-cloud-sun"></i> العصر</div><div class="p-time" id="p-Asr">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-sun"></i> المغرب</div><div class="p-time" id="p-Maghrib">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-moon"></i> العشاء</div><div class="p-time" id="p-Isha">—</div></div>
+                    </div>
                 </div>
-                <div class="prayer-list" id="prayerList">
-                    <div class="prayer-row"><div class="p-name"><i class="fas fa-moon"></i> الفجر</div><div class="p-time" id="p-Fajr">—</div></div>
-                    <div class="prayer-row"><div class="p-name"><i class="fas fa-sun"></i> الشروق</div><div class="p-time" id="p-Sunrise">—</div></div>
-                    <div class="prayer-row"><div class="p-name"><i class="fas fa-cloud-sun"></i> الظهر</div><div class="p-time" id="p-Dhuhr">—</div></div>
-                    <div class="prayer-row"><div class="p-name"><i class="fas fa-cloud-sun"></i> العصر</div><div class="p-time" id="p-Asr">—</div></div>
-                    <div class="prayer-row"><div class="p-name"><i class="fas fa-sun"></i> المغرب</div><div class="p-time" id="p-Maghrib">—</div></div>
-                    <div class="prayer-row"><div class="p-name"><i class="fas fa-moon"></i> العشاء</div><div class="p-time" id="p-Isha">—</div></div>
+
+                <!-- ===== عرض مواعيد الباص ===== -->
+                <div class="bus-panel" id="busView">
+                    <div class="bus-head">
+                        <div class="label">مواعيد الباص</div>
+                        <div class="title">رحلات الفندق</div>
+                    </div>
+                    <div class="bus-row">
+                        <div class="b-name"><i class="fas fa-moon"></i> الفجر <span class="b-type">ذهاب وعودة</span></div>
+                        <div class="b-times">
+                            <span class="b-go">ذهاب 4:00 ص</span>
+                            <span class="b-return">عودة 6:00 ص</span>
+                        </div>
+                    </div>
+                    <div class="bus-row">
+                        <div class="b-name"><i class="fas fa-cloud-sun"></i> الظهر <span class="b-type">ذهاب وعودة</span></div>
+                        <div class="b-times">
+                            <span class="b-go">ذهاب 11:15 ص</span>
+                            <span class="b-return">عودة 1:00 م</span>
+                        </div>
+                    </div>
+                    <div class="bus-row">
+                        <div class="b-name"><i class="fas fa-cloud-sun"></i> العصر <span class="b-type">ذهاب فقط</span></div>
+                        <div class="b-times">
+                            <span class="b-go">ذهاب 3:00 م</span>
+                        </div>
+                    </div>
+                    <div class="bus-row">
+                        <div class="b-name"><i class="fas fa-moon"></i> العشاء <span class="b-type">عودة فقط</span></div>
+                        <div class="b-times">
+                            <span class="b-return">عودة 8:00 م</span>
+                        </div>
+                    </div>
                 </div>
+
             </div>
 
             <div class="welcome-card">
@@ -386,8 +476,6 @@
    ================================================================ */
 const CONFIG = {
     // ✅ معرف فيديو البث المباشر لقناة السنة النبوية
-    // ملاحظة: هذا المعرف قد يتغيّر عند بدء جلسة بث جديدة.
-    //          إن توقف البث، استبدله بالمعرف الحالي من رابط البث.
     videoId: 'N49rpEA5DiQ',
 
     city: 'Riyadh',
@@ -399,7 +487,10 @@ const CONFIG = {
         { title: 'إقامة سعيدة', sub: 'نحن في خدمتكم على مدار الساعة' },
         { title: 'أهلًا بكم في بيتكم الثاني', sub: 'فريق الاستقبال تحت أمركم' }
     ],
-    welcomeInterval: 10000
+    welcomeInterval: 10000,
+
+    // مدة تبديل عرض الصلوات / مواعيد الباص (بالمللي ثانية)
+    prayerBusToggleInterval: 6000
 };
 
 /* ================================================================
@@ -564,7 +655,27 @@ function rotateWelcome() {
 }
 
 /* ================================================================
-   6) رابط البث المباشر — عبر Video ID مع احتياطي nocookie
+   6) التبديل بين عرض الصلوات وعرض مواعيد الباص
+   ================================================================ */
+let showingBus = false;
+function setupPrayerBusToggle() {
+    const prayerView = document.getElementById('prayerView');
+    const busView = document.getElementById('busView');
+
+    setInterval(() => {
+        showingBus = !showingBus;
+        if (showingBus) {
+            prayerView.style.display = 'none';
+            busView.classList.add('visible');
+        } else {
+            prayerView.style.display = '';
+            busView.classList.remove('visible');
+        }
+    }, CONFIG.prayerBusToggleInterval);
+}
+
+/* ================================================================
+   7) رابط البث المباشر — عبر Video ID مع احتياطي nocookie
    ================================================================ */
 function setupStream() {
     const iframe = document.getElementById('liveFrame');
@@ -596,7 +707,7 @@ function setupStream() {
 }
 
 /* ================================================================
-   7) الإقلاع
+   8) الإقلاع
    ================================================================ */
 window.addEventListener('DOMContentLoaded', () => {
     updateClock();
@@ -610,6 +721,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
     rotateWelcome();
     setInterval(rotateWelcome, CONFIG.welcomeInterval);
+
+    setupPrayerBusToggle();
 });
 </script>
 </body>
