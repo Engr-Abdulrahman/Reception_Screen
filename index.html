@@ -238,7 +238,13 @@
     .prayer-row.active .p-time { color: #6ee7b7; }
     .prayer-row.active .p-name i { color: #6ee7b7; }
 
-    /* ===== قائمة مواعيد الباص (تبديل مع الصلوات) ===== */
+    /* ===== تبديل الصلوات / الباص مع تأثير fade ===== */
+    #prayerView, #busView {
+        transition: opacity 0.45s ease;
+    }
+    .panel-fade-out {
+        opacity: 0;
+    }
     .bus-panel { display: none; flex-direction: column; gap: 0; }
     .bus-panel.visible { display: flex; }
     .prayer-list.hidden { display: none; }
@@ -490,7 +496,10 @@ const CONFIG = {
     welcomeInterval: 10000,
 
     // مدة تبديل عرض الصلوات / مواعيد الباص (بالمللي ثانية)
-    prayerBusToggleInterval: 6000
+    prayerBusToggleInterval: 6000,
+
+    // مدة تأثير الـ fade (بالمللي ثانية)
+    prayerBusFadeDuration: 450
 };
 
 /* ================================================================
@@ -655,22 +664,51 @@ function rotateWelcome() {
 }
 
 /* ================================================================
-   6) التبديل بين عرض الصلوات وعرض مواعيد الباص
+   6) التبديل بين عرض الصلوات وعرض مواعيد الباص (مع fade)
    ================================================================ */
 let showingBus = false;
+let isSwitching = false;
+
 function setupPrayerBusToggle() {
     const prayerView = document.getElementById('prayerView');
     const busView = document.getElementById('busView');
+    const FADE = CONFIG.prayerBusFadeDuration;
+
+    function switchTo(showBus) {
+        if (isSwitching) return;
+        isSwitching = true;
+
+        const outgoing = showBus ? prayerView : busView;
+        const incoming = showBus ? busView : prayerView;
+
+        // 1) fade out للعنصر الظاهر حاليًا
+        outgoing.classList.add('panel-fade-out');
+
+        setTimeout(() => {
+            // 2) إخفاء الخارجي وإظهار الداخل
+            if (showBus) {
+                prayerView.style.display = 'none';
+                busView.classList.add('visible');
+            } else {
+                busView.classList.remove('visible');
+                prayerView.style.display = '';
+            }
+            // 3) ابدأ الداخل من opacity 0 ثم fade in
+            incoming.classList.add('panel-fade-out');
+            // إجبار المتصفح على تطبيق الحالة الأولية
+            void incoming.offsetWidth;
+            incoming.classList.remove('panel-fade-out');
+
+            // 4) نظّف حالة الخارجي
+            outgoing.classList.remove('panel-fade-out');
+
+            isSwitching = false;
+        }, FADE);
+    }
 
     setInterval(() => {
         showingBus = !showingBus;
-        if (showingBus) {
-            prayerView.style.display = 'none';
-            busView.classList.add('visible');
-        } else {
-            prayerView.style.display = '';
-            busView.classList.remove('visible');
-        }
+        switchTo(showingBus);
     }, CONFIG.prayerBusToggleInterval);
 }
 
