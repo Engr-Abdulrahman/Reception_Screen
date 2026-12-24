@@ -294,6 +294,20 @@
     .bus-row .b-times .b-return { color: #6ee7b7; }
     .bus-row .b-times .b-label { font-size: 11px; font-weight: 700; color: var(--text-faint); }
 
+    .bus-note {
+        margin-top: 8px;
+        padding: 6px 8px;
+        border-radius: 10px;
+        background: rgba(251, 191, 36, 0.08);
+        border: 1px solid rgba(251, 191, 36, 0.25);
+        font-size: 12px;
+        font-weight: 700;
+        color: #fcd34d;
+        text-align: center;
+        line-height: 1.5;
+    }
+    .bus-note i { margin-left: 4px; }
+
     .welcome-card {
         flex: 1;
         background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
@@ -440,28 +454,39 @@
                     <div class="bus-row">
                         <div class="b-name"><i class="fas fa-moon"></i> الفجر <span class="b-type">ذهاب وعودة</span></div>
                         <div class="b-times">
-                            <span class="b-go">ذهاب 4:00 ص</span>
-                            <span class="b-return">عودة 6:00 ص</span>
+                            <span class="b-go">ذهاب 4:30 ص</span>
+                            <span class="b-return">عودة 6:30 ص</span>
                         </div>
                     </div>
                     <div class="bus-row">
                         <div class="b-name"><i class="fas fa-cloud-sun"></i> الظهر <span class="b-type">ذهاب وعودة</span></div>
                         <div class="b-times">
-                            <span class="b-go">ذهاب 11:15 ص</span>
-                            <span class="b-return">عودة 1:00 م</span>
+                            <span class="b-go">ذهاب 11:30 ص</span>
+                            <span class="b-return">عودة 1:10 م</span>
                         </div>
                     </div>
                     <div class="bus-row">
                         <div class="b-name"><i class="fas fa-cloud-sun"></i> العصر <span class="b-type">ذهاب فقط</span></div>
                         <div class="b-times">
-                            <span class="b-go">ذهاب 3:00 م</span>
+                            <span class="b-go">ذهاب 2:30 م</span>
                         </div>
                     </div>
                     <div class="bus-row">
                         <div class="b-name"><i class="fas fa-moon"></i> العشاء <span class="b-type">عودة فقط</span></div>
                         <div class="b-times">
-                            <span class="b-return">عودة 8:00 م</span>
+                            <span class="b-return">عودة 8:30 م</span>
                         </div>
+                    </div>
+                    <div class="bus-row">
+                        <div class="b-name"><i class="fas fa-mosque"></i> الجمعة <span class="b-type">ذهاب وعودة</span></div>
+                        <div class="b-times">
+                            <span class="b-go">ذهاب 10:00 ص</span>
+                            <span class="b-return">عودة بعد انتهاء الصلاة</span>
+                        </div>
+                    </div>
+                    <div class="bus-note">
+                        <i class="fas fa-circle-info"></i>
+                        الباص يتوقف على بعد 1500 متر من الحرم
                     </div>
                 </div>
 
@@ -681,11 +706,9 @@ function setupPrayerBusToggle() {
         const outgoing = showBus ? prayerView : busView;
         const incoming = showBus ? busView : prayerView;
 
-        // 1) fade out للعنصر الظاهر حاليًا
         outgoing.classList.add('panel-fade-out');
 
         setTimeout(() => {
-            // 2) إخفاء الخارجي وإظهار الداخل
             if (showBus) {
                 prayerView.style.display = 'none';
                 busView.classList.add('visible');
@@ -693,13 +716,10 @@ function setupPrayerBusToggle() {
                 busView.classList.remove('visible');
                 prayerView.style.display = '';
             }
-            // 3) ابدأ الداخل من opacity 0 ثم fade in
             incoming.classList.add('panel-fade-out');
-            // إجبار المتصفح على تطبيق الحالة الأولية
             void incoming.offsetWidth;
             incoming.classList.remove('panel-fade-out');
 
-            // 4) نظّف حالة الخارجي
             outgoing.classList.remove('panel-fade-out');
 
             isSwitching = false;
@@ -731,14 +751,12 @@ function setupStream() {
     errorBox.style.display = 'none';
     iframe.src = primary;
 
-    // احتياطي: إن لم يُحمّل خلال 6 ثوانٍ، جرّب nocookie
     const timer = setTimeout(() => {
         try { iframe.src = fallback; } catch (e) {}
     }, 6000);
 
     iframe.onload = () => clearTimeout(timer);
 
-    // إعادة تحميل البث كل 3 ساعات تحسّبًا لتغيّر جلسة البث
     setInterval(() => {
         try { iframe.src = iframe.src; } catch (e) {}
     }, 3 * 60 * 60 * 1000);
