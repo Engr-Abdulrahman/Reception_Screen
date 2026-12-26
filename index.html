@@ -30,10 +30,6 @@
         position: relative;
         overflow: hidden;
     }
-    /* عند الإنجليزية: الخط يصبح Inter، لكن الاتجاه والتخطيط يبقيان ثابتين (RTL) */
-    body.lang-en {
-        font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
-    }
     body.cursor-hidden { cursor: none; }
     body.cursor-hidden * { cursor: none !important; }
 
@@ -113,8 +109,6 @@
         -webkit-text-fill-color: transparent;
         line-height: 1;
         font-variant-numeric: tabular-nums;
-        direction: ltr;
-        unicode-bidi: isolate;
     }
     .clock .date {
         font-size: 13px; color: var(--text-dim); font-weight: 600; margin-top: 4px;
@@ -239,8 +233,6 @@
     .prayer-row .p-time {
         font-size: 15px; font-weight: 800;
         font-variant-numeric: tabular-nums; color: var(--text);
-        direction: ltr;
-        unicode-bidi: isolate;
     }
     .prayer-row.active .p-name,
     .prayer-row.active .p-time { color: #6ee7b7; }
@@ -513,8 +505,8 @@
    1) الإعدادات
    ================================================================ */
 const CONFIG = {
-    // ✅ معرف فيديو البث المباشر (من الرابط: youtube.com/live/0ziDzfcZS88)
-    videoId: '0ziDzfcZS88',
+    // ✅ معرف فيديو البث المباشر من الرابط: https://www.youtube.com/watch?v=lsOqkXH9reI
+    videoId: 'lsOqkXH9reI',
 
     city: 'Riyadh',
     country: 'SA',
@@ -529,11 +521,10 @@ const CONFIG = {
 };
 
 /* ================================================================
-   2) الترجمات (عربي / إنجليزي) — النصوص فقط دون تغيير التخطيط
+   2) الترجمات (عربي / إنجليزي)
    ================================================================ */
 const TRANSLATIONS = {
     ar: {
-        pageTitle: 'شاشة استقبال الفندق',
         hotelName: 'فندق حياة المدينة',
         liveText: 'بث مباشر',
         streamTitle: 'قناة السنة النبوية',
@@ -573,7 +564,6 @@ const TRANSLATIONS = {
         dateLocale: 'ar-SA'
     },
     en: {
-        pageTitle: 'Hotel Reception Screen',
         hotelName: 'Hayat Al Madinah Hotel',
         liveText: 'Live Stream',
         streamTitle: 'Prophetic Sunnah Channel',
@@ -615,7 +605,10 @@ const TRANSLATIONS = {
 };
 
 let currentLang = 'ar';
-function t() { return TRANSLATIONS[currentLang]; }
+
+function t() {
+    return TRANSLATIONS[currentLang];
+}
 
 /* ================================================================
    3) إخفاء المؤشر
@@ -853,18 +846,17 @@ function setupStream() {
 }
 
 /* ================================================================
-   9) تبديل اللغة (النصوص فقط، دون تغيير التخطيط أو الاتجاه)
+   9) تبديل اللغة (عربي / إنجليزي) — بدون تغيير اتجاه الشاشة
    ================================================================ */
 function applyLanguage(lang) {
     currentLang = lang;
     const tr = TRANSLATIONS[lang];
 
-    // ملاحظة: لا نغيّر dir على html/body — يبقى التخطيط RTL ثابتاً
+    // ✅ لا نغيّر dir — يبقى RTL دائماً حتى يبقى مكان البث ثابتاً
     document.documentElement.lang = lang;
     document.body.classList.toggle('lang-en', lang === 'en');
 
-    // العنوان والهيدر
-    document.title = tr.pageTitle;
+    document.title = lang === 'ar' ? 'شاشة استقبال الفندق' : 'Hotel Reception Screen';
     document.getElementById('hotelName').textContent = tr.hotelName;
     document.getElementById('liveText').textContent = tr.liveText;
     document.getElementById('streamTitle').textContent = tr.streamTitle;
@@ -872,23 +864,19 @@ function applyLanguage(lang) {
     document.getElementById('streamErrorSub').textContent = tr.streamErrorSub;
     document.getElementById('nextPrayerLabel').textContent = tr.nextPrayerLabel;
 
-    // أسماء الصلوات
     ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].forEach(key => {
         const el = document.getElementById('pName-' + key);
         if (el) el.textContent = tr.prayerNames[key];
     });
 
-    // عناوين الباص
     document.getElementById('busLabel').textContent = tr.busLabel;
     document.getElementById('busTitle').textContent = tr.busTitle;
 
-    // أسماء الباص
     ['Fajr', 'Dhuhr', 'Asr', 'Isha', 'Jumuah'].forEach(key => {
         const el = document.getElementById('busName-' + key);
         if (el) el.textContent = tr.busNames[key];
     });
 
-    // أنواع الرحلات
     ['Fajr', 'Dhuhr', 'Asr', 'Isha', 'Jumuah'].forEach(key => {
         const el = document.getElementById('busType-' + key);
         if (el) {
@@ -900,7 +888,6 @@ function applyLanguage(lang) {
         }
     });
 
-    // نصوص أوقات الباص
     document.getElementById('busGo-Fajr').textContent = `${tr.busGoPrefix} 4:30 ${tr.timePeriod.am}`;
     document.getElementById('busReturn-Fajr').textContent = `${tr.busReturnPrefix} 6:30 ${tr.timePeriod.am}`;
     document.getElementById('busGo-Dhuhr').textContent = `${tr.busGoPrefix} 11:30 ${tr.timePeriod.am}`;
@@ -911,7 +898,6 @@ function applyLanguage(lang) {
     document.getElementById('busReturn-Jumuah').textContent = tr.busAfterPrayer;
     document.getElementById('busNoteText').textContent = tr.busNoteText;
 
-    // تحديث أوقات الصلاة المعروضة
     if (prayerTimesToday) {
         Object.keys(prayerTimesToday).forEach(key => {
             const el = document.getElementById('p-' + key);
@@ -920,13 +906,11 @@ function applyLanguage(lang) {
         computeNextPrayer();
     }
 
-    // رسائل الترحيب
     welcomeIndex = 0;
     const msgs = tr.welcomeMessages;
     document.getElementById('greetTitle').textContent = msgs[0].title;
     document.getElementById('greetSub').textContent = msgs[0].sub;
 
-    // الساعة
     updateClock();
 }
 
