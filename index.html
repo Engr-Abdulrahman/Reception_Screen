@@ -30,8 +30,8 @@
         position: relative;
         overflow: hidden;
     }
+    /* عند الإنجليزية: الخط يصبح Inter، لكن الاتجاه والتخطيط يبقيان ثابتين (RTL) */
     body.lang-en {
-        direction: ltr;
         font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
     }
     body.cursor-hidden { cursor: none; }
@@ -113,6 +113,8 @@
         -webkit-text-fill-color: transparent;
         line-height: 1;
         font-variant-numeric: tabular-nums;
+        direction: ltr;
+        unicode-bidi: isolate;
     }
     .clock .date {
         font-size: 13px; color: var(--text-dim); font-weight: 600; margin-top: 4px;
@@ -237,6 +239,8 @@
     .prayer-row .p-time {
         font-size: 15px; font-weight: 800;
         font-variant-numeric: tabular-nums; color: var(--text);
+        direction: ltr;
+        unicode-bidi: isolate;
     }
     .prayer-row.active .p-name,
     .prayer-row.active .p-time { color: #6ee7b7; }
@@ -297,8 +301,6 @@
     .bus-row .b-times .b-return { color: #6ee7b7; }
     .bus-row .b-times .b-label { font-size: 11px; font-weight: 700; color: var(--text-faint); }
 
-    body.lang-en .bus-row .b-times { align-items: flex-end; }
-
     .bus-note {
         margin-top: 8px;
         padding: 6px 8px;
@@ -312,7 +314,6 @@
         line-height: 1.5;
     }
     .bus-note i { margin-left: 4px; }
-    body.lang-en .bus-note i { margin-left: 0; margin-right: 4px; }
 
     .welcome-card {
         flex: 1;
@@ -512,7 +513,8 @@
    1) الإعدادات
    ================================================================ */
 const CONFIG = {
-    videoId: '6yFynRzpdxs',
+    // ✅ معرف فيديو البث المباشر (من الرابط: youtube.com/live/0ziDzfcZS88)
+    videoId: '0ziDzfcZS88',
 
     city: 'Riyadh',
     country: 'SA',
@@ -527,10 +529,11 @@ const CONFIG = {
 };
 
 /* ================================================================
-   2) الترجمات (عربي / إنجليزي)
+   2) الترجمات (عربي / إنجليزي) — النصوص فقط دون تغيير التخطيط
    ================================================================ */
 const TRANSLATIONS = {
     ar: {
+        pageTitle: 'شاشة استقبال الفندق',
         hotelName: 'فندق حياة المدينة',
         liveText: 'بث مباشر',
         streamTitle: 'قناة السنة النبوية',
@@ -566,11 +569,11 @@ const TRANSLATIONS = {
             { title: 'إقامة سعيدة', sub: 'نحن في خدمتكم على مدار الساعة' },
             { title: 'أهلًا بكم في بيتكم الثاني', sub: 'فريق الاستقبال تحت أمركم' }
         ],
-        // تنسيق الوقت
         timePeriod: { am: 'ص', pm: 'م' },
         dateLocale: 'ar-SA'
     },
     en: {
+        pageTitle: 'Hotel Reception Screen',
         hotelName: 'Hayat Al Madinah Hotel',
         liveText: 'Live Stream',
         streamTitle: 'Prophetic Sunnah Channel',
@@ -611,12 +614,8 @@ const TRANSLATIONS = {
     }
 };
 
-// اللغة الحالية
 let currentLang = 'ar';
-
-function t() {
-    return TRANSLATIONS[currentLang];
-}
+function t() { return TRANSLATIONS[currentLang]; }
 
 /* ================================================================
    3) إخفاء المؤشر
@@ -854,19 +853,18 @@ function setupStream() {
 }
 
 /* ================================================================
-   9) تبديل اللغة (عربي / إنجليزي)
+   9) تبديل اللغة (النصوص فقط، دون تغيير التخطيط أو الاتجاه)
    ================================================================ */
 function applyLanguage(lang) {
     currentLang = lang;
     const tr = TRANSLATIONS[lang];
 
-    // اتجاه الصفحة والخط
+    // ملاحظة: لا نغيّر dir على html/body — يبقى التخطيط RTL ثابتاً
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.body.classList.toggle('lang-en', lang === 'en');
 
     // العنوان والهيدر
-    document.title = lang === 'ar' ? 'شاشة استقبال الفندق' : 'Hotel Reception Screen';
+    document.title = tr.pageTitle;
     document.getElementById('hotelName').textContent = tr.hotelName;
     document.getElementById('liveText').textContent = tr.liveText;
     document.getElementById('streamTitle').textContent = tr.streamTitle;
