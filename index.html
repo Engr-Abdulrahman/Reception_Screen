@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>شاشة استقبال الفندق</title>
+<title>Hotel Reception Screen</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 550'%3E%3Crect width='1000' height='550' fill='%230a0e1a' rx='30'/%3E%3Crect x='85' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='240' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='331' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Cpolygon points='369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30' fill='%23A19C96'/%3E%3Crect x='631' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Crect x='722' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='877' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Cpath d='M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z' fill='%23454B7E'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
     :root {
@@ -20,7 +20,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; }
     body {
-        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
         font-weight: 500;
         background: var(--bg-1);
         direction: rtl;
@@ -29,6 +29,10 @@
         min-height: 100vh;
         position: relative;
         overflow: hidden;
+    }
+    body.lang-en {
+        direction: ltr;
+        font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
     }
     body.cursor-hidden { cursor: none; }
     body.cursor-hidden * { cursor: none !important; }
@@ -238,7 +242,6 @@
     .prayer-row.active .p-time { color: #6ee7b7; }
     .prayer-row.active .p-name i { color: #6ee7b7; }
 
-    /* ===== تبديل الصلوات / الباص مع تأثير fade ===== */
     #prayerView, #busView {
         transition: opacity 0.45s ease;
     }
@@ -294,6 +297,8 @@
     .bus-row .b-times .b-return { color: #6ee7b7; }
     .bus-row .b-times .b-label { font-size: 11px; font-weight: 700; color: var(--text-faint); }
 
+    body.lang-en .bus-row .b-times { align-items: flex-end; }
+
     .bus-note {
         margin-top: 8px;
         padding: 6px 8px;
@@ -307,6 +312,7 @@
         line-height: 1.5;
     }
     .bus-note i { margin-left: 4px; }
+    body.lang-en .bus-note i { margin-left: 0; margin-right: 4px; }
 
     .welcome-card {
         flex: 1;
@@ -397,7 +403,7 @@
             </div>
         </div>
 
-        <div class="brand-text">فندق حياة المدينة</div>
+        <div class="brand-text" id="hotelName">فندق حياة المدينة</div>
 
         <div class="clock">
             <div class="time" id="clockTime">--:--</div>
@@ -408,8 +414,8 @@
     <main class="main">
         <section class="stream-card">
             <div class="stream-head">
-                <div class="live-badge"><span class="live-dot"></span> بث مباشر</div>
-                <div class="stream-title">قناة السنة النبوية</div>
+                <div class="live-badge"><span class="live-dot"></span> <span id="liveText">بث مباشر</span></div>
+                <div class="stream-title" id="streamTitle">قناة السنة النبوية</div>
             </div>
             <div class="stream-frame">
                 <iframe id="liveFrame"
@@ -419,8 +425,8 @@
                     allowfullscreen></iframe>
                 <div class="stream-error" id="streamError" style="display:none;">
                     <i class="fas fa-circle-exclamation"></i>
-                    <div>تعذّر تحميل البث المباشر</div>
-                    <small>تأكد من اتصال الإنترنت أو حدّث معرف الفيديو</small>
+                    <div id="streamErrorText">تعذّر تحميل البث المباشر</div>
+                    <small id="streamErrorSub">تأكد من اتصال الإنترنت أو حدّث معرف الفيديو</small>
                 </div>
             </div>
         </section>
@@ -431,62 +437,62 @@
                 <!-- ===== عرض الصلوات ===== -->
                 <div id="prayerView">
                     <div class="next-prayer" id="nextPrayerBox">
-                        <div class="label">الصلاة القادمة</div>
+                        <div class="label" id="nextPrayerLabel">الصلاة القادمة</div>
                         <div class="name" id="nextPrayerName">—</div>
                         <div class="countdown" id="nextPrayerCountdown">—</div>
                     </div>
                     <div class="prayer-list" id="prayerList">
-                        <div class="prayer-row"><div class="p-name"><i class="fas fa-moon"></i> الفجر</div><div class="p-time" id="p-Fajr">—</div></div>
-                        <div class="prayer-row"><div class="p-name"><i class="fas fa-sun"></i> الشروق</div><div class="p-time" id="p-Sunrise">—</div></div>
-                        <div class="prayer-row"><div class="p-name"><i class="fas fa-cloud-sun"></i> الظهر</div><div class="p-time" id="p-Dhuhr">—</div></div>
-                        <div class="prayer-row"><div class="p-name"><i class="fas fa-cloud-sun"></i> العصر</div><div class="p-time" id="p-Asr">—</div></div>
-                        <div class="prayer-row"><div class="p-name"><i class="fas fa-sun"></i> المغرب</div><div class="p-time" id="p-Maghrib">—</div></div>
-                        <div class="prayer-row"><div class="p-name"><i class="fas fa-moon"></i> العشاء</div><div class="p-time" id="p-Isha">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-moon"></i> <span id="pName-Fajr">الفجر</span></div><div class="p-time" id="p-Fajr">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-sun"></i> <span id="pName-Sunrise">الشروق</span></div><div class="p-time" id="p-Sunrise">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-cloud-sun"></i> <span id="pName-Dhuhr">الظهر</span></div><div class="p-time" id="p-Dhuhr">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-cloud-sun"></i> <span id="pName-Asr">العصر</span></div><div class="p-time" id="p-Asr">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-sun"></i> <span id="pName-Maghrib">المغرب</span></div><div class="p-time" id="p-Maghrib">—</div></div>
+                        <div class="prayer-row"><div class="p-name"><i class="fas fa-moon"></i> <span id="pName-Isha">العشاء</span></div><div class="p-time" id="p-Isha">—</div></div>
                     </div>
                 </div>
 
                 <!-- ===== عرض مواعيد الباص ===== -->
                 <div class="bus-panel" id="busView">
                     <div class="bus-head">
-                        <div class="label">مواعيد الباص</div>
-                        <div class="title">رحلات الفندق</div>
+                        <div class="label" id="busLabel">مواعيد الباص</div>
+                        <div class="title" id="busTitle">رحلات الفندق</div>
                     </div>
                     <div class="bus-row">
-                        <div class="b-name"><i class="fas fa-moon"></i> الفجر <span class="b-type">ذهاب وعودة</span></div>
+                        <div class="b-name"><i class="fas fa-moon"></i> <span id="busName-Fajr">الفجر</span> <span class="b-type" id="busType-Fajr">ذهاب وعودة</span></div>
                         <div class="b-times">
-                            <span class="b-go">ذهاب 4:30 ص</span>
-                            <span class="b-return">عودة 6:30 ص</span>
+                            <span class="b-go" id="busGo-Fajr">ذهاب 4:30 ص</span>
+                            <span class="b-return" id="busReturn-Fajr">عودة 6:30 ص</span>
                         </div>
                     </div>
                     <div class="bus-row">
-                        <div class="b-name"><i class="fas fa-cloud-sun"></i> الظهر <span class="b-type">ذهاب وعودة</span></div>
+                        <div class="b-name"><i class="fas fa-cloud-sun"></i> <span id="busName-Dhuhr">الظهر</span> <span class="b-type" id="busType-Dhuhr">ذهاب وعودة</span></div>
                         <div class="b-times">
-                            <span class="b-go">ذهاب 11:30 ص</span>
-                            <span class="b-return">عودة 1:10 م</span>
+                            <span class="b-go" id="busGo-Dhuhr">ذهاب 11:30 ص</span>
+                            <span class="b-return" id="busReturn-Dhuhr">عودة 1:10 م</span>
                         </div>
                     </div>
                     <div class="bus-row">
-                        <div class="b-name"><i class="fas fa-cloud-sun"></i> العصر <span class="b-type">ذهاب فقط</span></div>
+                        <div class="b-name"><i class="fas fa-cloud-sun"></i> <span id="busName-Asr">العصر</span> <span class="b-type" id="busType-Asr">ذهاب فقط</span></div>
                         <div class="b-times">
-                            <span class="b-go">ذهاب 2:30 م</span>
+                            <span class="b-go" id="busGo-Asr">ذهاب 2:30 م</span>
                         </div>
                     </div>
                     <div class="bus-row">
-                        <div class="b-name"><i class="fas fa-moon"></i> العشاء <span class="b-type">عودة فقط</span></div>
+                        <div class="b-name"><i class="fas fa-moon"></i> <span id="busName-Isha">العشاء</span> <span class="b-type" id="busType-Isha">عودة فقط</span></div>
                         <div class="b-times">
-                            <span class="b-return">عودة 8:30 م</span>
+                            <span class="b-return" id="busReturn-Isha">عودة 8:30 م</span>
                         </div>
                     </div>
                     <div class="bus-row">
-                        <div class="b-name"><i class="fas fa-mosque"></i> الجمعة <span class="b-type">ذهاب وعودة</span></div>
+                        <div class="b-name"><i class="fas fa-mosque"></i> <span id="busName-Jumuah">الجمعة</span> <span class="b-type" id="busType-Jumuah">ذهاب وعودة</span></div>
                         <div class="b-times">
-                            <span class="b-go">ذهاب 10:00 ص</span>
-                            <span class="b-return">عودة بعد انتهاء الصلاة</span>
+                            <span class="b-go" id="busGo-Jumuah">ذهاب 10:00 ص</span>
+                            <span class="b-return" id="busReturn-Jumuah">عودة بعد انتهاء الصلاة</span>
                         </div>
                     </div>
                     <div class="bus-note">
                         <i class="fas fa-circle-info"></i>
-                        الباص يتوقف على بعد 1500 متر من الحرم
+                        <span id="busNoteText">الباص يتوقف على بعد 1500 متر من الحرم</span>
                     </div>
                 </div>
 
@@ -506,29 +512,114 @@
    1) الإعدادات
    ================================================================ */
 const CONFIG = {
-    // ✅ معرف فيديو البث المباشر لقناة السنة النبوية
     videoId: '6yFynRzpdxs',
 
     city: 'Riyadh',
     country: 'SA',
     method: 4,
-    welcomeMessages: [
-        { title: 'أهلًا وسهلًا بكم', sub: 'نتمنى لكم إقامة طيبة في فندق حياة المدينة' },
-        { title: 'مرحبًا بضيوفنا الكرام', sub: 'سعداء بوجودكم معنا' },
-        { title: 'إقامة سعيدة', sub: 'نحن في خدمتكم على مدار الساعة' },
-        { title: 'أهلًا بكم في بيتكم الثاني', sub: 'فريق الاستقبال تحت أمركم' }
-    ],
+
+    // مدة تبديل اللغة (بالمللي ثانية) — 30 ثانية
+    languageToggleInterval: 30000,
+
     welcomeInterval: 10000,
-
-    // مدة تبديل عرض الصلوات / مواعيد الباص (بالمللي ثانية)
     prayerBusToggleInterval: 6000,
-
-    // مدة تأثير الـ fade (بالمللي ثانية)
     prayerBusFadeDuration: 450
 };
 
 /* ================================================================
-   2) إخفاء المؤشر بعد 10 ثوانٍ من عدم الحركة
+   2) الترجمات (عربي / إنجليزي)
+   ================================================================ */
+const TRANSLATIONS = {
+    ar: {
+        hotelName: 'فندق حياة المدينة',
+        liveText: 'بث مباشر',
+        streamTitle: 'قناة السنة النبوية',
+        streamErrorText: 'تعذّر تحميل البث المباشر',
+        streamErrorSub: 'تأكد من اتصال الإنترنت أو حدّث معرف الفيديو',
+        nextPrayerLabel: 'الصلاة القادمة',
+        prayerNames: {
+            Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر',
+            Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء'
+        },
+        countdownPrefix: 'بعد',
+        hourUnit: 'ساعة',
+        minuteUnit: 'دقيقة',
+        secondUnit: 'ثانية',
+        andWord: 'و',
+        busLabel: 'مواعيد الباص',
+        busTitle: 'رحلات الفندق',
+        busTypes: {
+            roundTrip: 'ذهاب وعودة',
+            goOnly: 'ذهاب فقط',
+            returnOnly: 'عودة فقط'
+        },
+        busGoPrefix: 'ذهاب',
+        busReturnPrefix: 'عودة',
+        busAfterPrayer: 'عودة بعد انتهاء الصلاة',
+        busNoteText: 'الباص يتوقف على بعد 1500 متر من الحرم',
+        busNames: {
+            Fajr: 'الفجر', Dhuhr: 'الظهر', Asr: 'العصر', Isha: 'العشاء', Jumuah: 'الجمعة'
+        },
+        welcomeMessages: [
+            { title: 'أهلًا وسهلًا بكم', sub: 'نتمنى لكم إقامة طيبة في فندق حياة المدينة' },
+            { title: 'مرحبًا بضيوفنا الكرام', sub: 'سعداء بوجودكم معنا' },
+            { title: 'إقامة سعيدة', sub: 'نحن في خدمتكم على مدار الساعة' },
+            { title: 'أهلًا بكم في بيتكم الثاني', sub: 'فريق الاستقبال تحت أمركم' }
+        ],
+        // تنسيق الوقت
+        timePeriod: { am: 'ص', pm: 'م' },
+        dateLocale: 'ar-SA'
+    },
+    en: {
+        hotelName: 'Hayat Al Madinah Hotel',
+        liveText: 'Live Stream',
+        streamTitle: 'Prophetic Sunnah Channel',
+        streamErrorText: 'Unable to load live stream',
+        streamErrorSub: 'Check internet connection or update video ID',
+        nextPrayerLabel: 'Next Prayer',
+        prayerNames: {
+            Fajr: 'Fajr', Sunrise: 'Sunrise', Dhuhr: 'Dhuhr',
+            Asr: 'Asr', Maghrib: 'Maghrib', Isha: 'Isha'
+        },
+        countdownPrefix: 'In',
+        hourUnit: 'hour',
+        minuteUnit: 'minute',
+        secondUnit: 'second',
+        andWord: 'and',
+        busLabel: 'Bus Schedule',
+        busTitle: 'Hotel Trips',
+        busTypes: {
+            roundTrip: 'Round Trip',
+            goOnly: 'Go Only',
+            returnOnly: 'Return Only'
+        },
+        busGoPrefix: 'Departure',
+        busReturnPrefix: 'Return',
+        busAfterPrayer: 'Return after prayer',
+        busNoteText: 'Bus stops 1500 meters from the Haram',
+        busNames: {
+            Fajr: 'Fajr', Dhuhr: 'Dhuhr', Asr: 'Asr', Isha: 'Isha', Jumuah: 'Friday'
+        },
+        welcomeMessages: [
+            { title: 'Welcome', sub: 'We wish you a pleasant stay at Hayat Al Madinah Hotel' },
+            { title: 'Welcome Dear Guests', sub: 'We are happy to have you with us' },
+            { title: 'Enjoy Your Stay', sub: 'We are at your service around the clock' },
+            { title: 'Welcome to Your Second Home', sub: 'Reception team is at your service' }
+        ],
+        timePeriod: { am: 'AM', pm: 'PM' },
+        dateLocale: 'en-US'
+    }
+};
+
+// اللغة الحالية
+let currentLang = 'ar';
+
+function t() {
+    return TRANSLATIONS[currentLang];
+}
+
+/* ================================================================
+   3) إخفاء المؤشر
    ================================================================ */
 (function setupCursorHiding() {
     const HIDE_AFTER = 10000;
@@ -546,32 +637,28 @@ const CONFIG = {
 })();
 
 /* ================================================================
-   3) الساعة والتاريخ
+   4) الساعة والتاريخ
    ================================================================ */
 function updateClock() {
     const now = new Date();
+    const lang = t();
     let h = now.getHours();
     const m = String(now.getMinutes()).padStart(2, '0');
-    const period = h >= 12 ? 'م' : 'ص';
+    const period = h >= 12 ? lang.timePeriod.pm : lang.timePeriod.am;
     h = h % 12 || 12;
     document.getElementById('clockTime').textContent = `${h}:${m} ${period}`;
 
-    const dateStr = now.toLocaleDateString('ar-SA', {
+    const dateStr = now.toLocaleDateString(lang.dateLocale, {
         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
     });
     document.getElementById('clockDate').textContent = dateStr;
 }
 
 /* ================================================================
-   4) أوقات الصلاة
+   5) أوقات الصلاة
    ================================================================ */
 let prayerTimesToday = null;
 let nextPrayer = null;
-
-const PRAYER_NAMES = {
-    Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر',
-    Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء'
-};
 
 async function fetchPrayerTimes() {
     try {
@@ -580,12 +667,12 @@ async function fetchPrayerTimes() {
         const data = await res.json();
         if (data.code !== 200) throw new Error('API error');
 
-        const t = data.data.timings;
+        const tim = data.data.timings;
         const clean = s => s.split(' ')[0];
 
         prayerTimesToday = {
-            Fajr: clean(t.Fajr), Sunrise: clean(t.Sunrise), Dhuhr: clean(t.Dhuhr),
-            Asr: clean(t.Asr), Maghrib: clean(t.Maghrib), Isha: clean(t.Isha)
+            Fajr: clean(tim.Fajr), Sunrise: clean(tim.Sunrise), Dhuhr: clean(tim.Dhuhr),
+            Asr: clean(tim.Asr), Maghrib: clean(tim.Maghrib), Isha: clean(tim.Isha)
         };
 
         Object.keys(prayerTimesToday).forEach(key => {
@@ -600,7 +687,7 @@ async function fetchPrayerTimes() {
 
         computeNextPrayer();
     } catch (err) {
-        console.error('فشل جلب أوقات الصلاة:', err);
+        console.error('Failed to fetch prayer times:', err);
         const saved = localStorage.getItem('prayerTimes');
         if (saved) {
             const obj = JSON.parse(saved);
@@ -618,7 +705,8 @@ async function fetchPrayerTimes() {
 
 function to12h(time24) {
     const [hh, mm] = time24.split(':').map(Number);
-    const period = hh >= 12 ? 'م' : 'ص';
+    const lang = t();
+    const period = hh >= 12 ? lang.timePeriod.pm : lang.timePeriod.am;
     const h12 = hh % 12 || 12;
     return `${h12}:${String(mm).padStart(2, '0')} ${period}`;
 }
@@ -641,7 +729,7 @@ function computeNextPrayer() {
     }
 
     nextPrayer = found;
-    document.getElementById('nextPrayerName').textContent = PRAYER_NAMES[found.name] || found.name;
+    document.getElementById('nextPrayerName').textContent = t().prayerNames[found.name] || found.name;
 
     document.querySelectorAll('.prayer-row').forEach(r => r.classList.remove('active'));
     const activeRow = document.querySelector(`#p-${found.name}`)?.closest('.prayer-row');
@@ -659,17 +747,19 @@ function updateCountdown() {
     const h = Math.floor(totalSec / 3600);
     const m = Math.floor((totalSec % 3600) / 60);
     const s = totalSec % 60;
+    const lang = t();
 
     const parts = [];
-    if (h > 0) parts.push(`${h} ساعة`);
-    if (m > 0 || h > 0) parts.push(`${m} دقيقة`);
-    parts.push(`${s} ثانية`);
+    if (h > 0) parts.push(`${h} ${lang.hourUnit}`);
+    if (m > 0 || h > 0) parts.push(`${m} ${lang.minuteUnit}`);
+    parts.push(`${s} ${lang.secondUnit}`);
 
-    document.getElementById('nextPrayerCountdown').textContent = `بعد ${parts.join(' و ')}`;
+    document.getElementById('nextPrayerCountdown').textContent =
+        `${lang.countdownPrefix} ${parts.join(` ${lang.andWord} `)}`;
 }
 
 /* ================================================================
-   5) رسائل الترحيب
+   6) رسائل الترحيب
    ================================================================ */
 let welcomeIndex = 0;
 function rotateWelcome() {
@@ -679,8 +769,9 @@ function rotateWelcome() {
     subEl.classList.add('greet-fade');
 
     setTimeout(() => {
-        welcomeIndex = (welcomeIndex + 1) % CONFIG.welcomeMessages.length;
-        const msg = CONFIG.welcomeMessages[welcomeIndex];
+        const msgs = t().welcomeMessages;
+        welcomeIndex = (welcomeIndex + 1) % msgs.length;
+        const msg = msgs[welcomeIndex];
         titleEl.textContent = msg.title;
         subEl.textContent = msg.sub;
         titleEl.classList.remove('greet-fade');
@@ -689,7 +780,7 @@ function rotateWelcome() {
 }
 
 /* ================================================================
-   6) التبديل بين عرض الصلوات وعرض مواعيد الباص (مع fade)
+   7) التبديل بين الصلوات والباص
    ================================================================ */
 let showingBus = false;
 let isSwitching = false;
@@ -733,7 +824,7 @@ function setupPrayerBusToggle() {
 }
 
 /* ================================================================
-   7) رابط البث المباشر — عبر Video ID مع احتياطي nocookie
+   8) البث المباشر
    ================================================================ */
 function setupStream() {
     const iframe = document.getElementById('liveFrame');
@@ -763,9 +854,97 @@ function setupStream() {
 }
 
 /* ================================================================
-   8) الإقلاع
+   9) تبديل اللغة (عربي / إنجليزي)
+   ================================================================ */
+function applyLanguage(lang) {
+    currentLang = lang;
+    const tr = TRANSLATIONS[lang];
+
+    // اتجاه الصفحة والخط
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.classList.toggle('lang-en', lang === 'en');
+
+    // العنوان والهيدر
+    document.title = lang === 'ar' ? 'شاشة استقبال الفندق' : 'Hotel Reception Screen';
+    document.getElementById('hotelName').textContent = tr.hotelName;
+    document.getElementById('liveText').textContent = tr.liveText;
+    document.getElementById('streamTitle').textContent = tr.streamTitle;
+    document.getElementById('streamErrorText').textContent = tr.streamErrorText;
+    document.getElementById('streamErrorSub').textContent = tr.streamErrorSub;
+    document.getElementById('nextPrayerLabel').textContent = tr.nextPrayerLabel;
+
+    // أسماء الصلوات
+    ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].forEach(key => {
+        const el = document.getElementById('pName-' + key);
+        if (el) el.textContent = tr.prayerNames[key];
+    });
+
+    // عناوين الباص
+    document.getElementById('busLabel').textContent = tr.busLabel;
+    document.getElementById('busTitle').textContent = tr.busTitle;
+
+    // أسماء الباص
+    ['Fajr', 'Dhuhr', 'Asr', 'Isha', 'Jumuah'].forEach(key => {
+        const el = document.getElementById('busName-' + key);
+        if (el) el.textContent = tr.busNames[key];
+    });
+
+    // أنواع الرحلات
+    ['Fajr', 'Dhuhr', 'Asr', 'Isha', 'Jumuah'].forEach(key => {
+        const el = document.getElementById('busType-' + key);
+        if (el) {
+            const typeMap = {
+                Fajr: 'roundTrip', Dhuhr: 'roundTrip', Asr: 'goOnly',
+                Isha: 'returnOnly', Jumuah: 'roundTrip'
+            };
+            el.textContent = tr.busTypes[typeMap[key]];
+        }
+    });
+
+    // نصوص أوقات الباص
+    document.getElementById('busGo-Fajr').textContent = `${tr.busGoPrefix} 4:30 ${tr.timePeriod.am}`;
+    document.getElementById('busReturn-Fajr').textContent = `${tr.busReturnPrefix} 6:30 ${tr.timePeriod.am}`;
+    document.getElementById('busGo-Dhuhr').textContent = `${tr.busGoPrefix} 11:30 ${tr.timePeriod.am}`;
+    document.getElementById('busReturn-Dhuhr').textContent = `${tr.busReturnPrefix} 1:10 ${tr.timePeriod.pm}`;
+    document.getElementById('busGo-Asr').textContent = `${tr.busGoPrefix} 2:30 ${tr.timePeriod.pm}`;
+    document.getElementById('busReturn-Isha').textContent = `${tr.busReturnPrefix} 8:30 ${tr.timePeriod.pm}`;
+    document.getElementById('busGo-Jumuah').textContent = `${tr.busGoPrefix} 10:00 ${tr.timePeriod.am}`;
+    document.getElementById('busReturn-Jumuah').textContent = tr.busAfterPrayer;
+    document.getElementById('busNoteText').textContent = tr.busNoteText;
+
+    // تحديث أوقات الصلاة المعروضة
+    if (prayerTimesToday) {
+        Object.keys(prayerTimesToday).forEach(key => {
+            const el = document.getElementById('p-' + key);
+            if (el) el.textContent = to12h(prayerTimesToday[key]);
+        });
+        computeNextPrayer();
+    }
+
+    // رسائل الترحيب
+    welcomeIndex = 0;
+    const msgs = tr.welcomeMessages;
+    document.getElementById('greetTitle').textContent = msgs[0].title;
+    document.getElementById('greetSub').textContent = msgs[0].sub;
+
+    // الساعة
+    updateClock();
+}
+
+function setupLanguageToggle() {
+    setInterval(() => {
+        const nextLang = currentLang === 'ar' ? 'en' : 'ar';
+        applyLanguage(nextLang);
+    }, CONFIG.languageToggleInterval);
+}
+
+/* ================================================================
+   10) الإقلاع
    ================================================================ */
 window.addEventListener('DOMContentLoaded', () => {
+    applyLanguage('ar');
+
     updateClock();
     setInterval(updateClock, 1000);
 
@@ -779,6 +958,7 @@ window.addEventListener('DOMContentLoaded', () => {
     setInterval(rotateWelcome, CONFIG.welcomeInterval);
 
     setupPrayerBusToggle();
+    setupLanguageToggle();
 });
 </script>
 </body>
